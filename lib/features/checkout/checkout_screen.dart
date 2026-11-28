@@ -3,8 +3,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tripora/features/checkout/checkout_page.dart';
 import 'package:tripora/core/widgets/primary_button.dart';
 
-import '../../cart/logic/shop_cubit.dart';
-import '../../cart/logic/shop_state.dart';
+import '../cart/cubit/shop_cubit.dart';
+import '../cart/cubit/shop_state.dart';
 import 'order_confirmation_screen.dart';
 
 class CheckoutScreen extends StatefulWidget {
@@ -54,7 +54,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                   style: TextStyle(fontSize: 19, fontWeight: FontWeight.bold),
                 ),
                 ...['Visa', 'PayPal', 'Google Pay', 'Apple Pay'].map(
-                  (method) => RadioListTile<String>(
+                      (method) => RadioListTile<String>(
                     value: method,
                     groupValue: payment,
                     title: Text(method),
@@ -88,6 +88,8 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                   onPressed: () async {
                     final cubit = context.read<ShopCubit>();
                     final repo = CheckoutRepository();
+                    final orderTotal = cubit.state.total;
+
                     try {
                       final orderId = await repo.placeOrder(
                         items: cubit.state.cartItems,
@@ -98,9 +100,13 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                         tax: 0,
                         deliveryFee: cubit.state.deliveryFee,
                       );
+
                       if (!context.mounted) return;
+
                       await cubit.clearCart();
+
                       if (!context.mounted) return;
+
                       Navigator.pushReplacement(
                         context,
                         MaterialPageRoute(
@@ -108,14 +114,14 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                             orderId: orderId,
                             payment: payment,
                             orderTime: orderTime,
-                            total: cubit.state.total,
+                            total: orderTotal,
                           ),
                         ),
                       );
                     } catch (e) {
                       if (!context.mounted) return;
                       ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text('Oreder failed : $e')),
+                        SnackBar(content: Text('Order failed: $e')),
                       );
                     }
                   },

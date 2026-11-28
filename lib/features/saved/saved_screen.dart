@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../cart/logic/shop_cubit.dart';
-import '../../cart/logic/shop_state.dart';
+import '../cart/cubit/shop_cubit.dart';
+import '../cart/cubit/shop_state.dart';
+
+
 
 class SavedScreen extends StatelessWidget {
   const SavedScreen({super.key});

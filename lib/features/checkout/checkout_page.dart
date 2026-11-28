@@ -1,6 +1,8 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:tripora/features/cart/logic/shop_state.dart';
+import 'package:tripora/features/cart/cubit/shop_state.dart';
 import 'package:tripora/core/sevices/user_firestore_service.dart';
+
+import '../cart/cubit/shop_state.dart';
 
 class CheckoutRepository {
   final FirebaseFirestore firestore;
@@ -13,7 +15,7 @@ class CheckoutRepository {
        service = service ?? UserFirestoreService();
 
   Future<String> placeOrder({
-    required List<CartItem> items,
+    required List <CartItem> items,
     required String address,
     required String deliveryTime,
     required String paymentMethod,

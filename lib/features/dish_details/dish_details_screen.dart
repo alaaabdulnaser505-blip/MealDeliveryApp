@@ -1,13 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:tripora/core/widgets/primary_button.dart';
-
-import '../../cart/logic/shop_cubit.dart';
-import '../../cart/logic/shop_state.dart';
-import '../../cart/presentation/cart_screen.dart';
-import '../../saved/presentation/saved_screen.dart';
-import '../data/food.dart';
-
+import 'package:tripora/core/widgets/primary_button.dart';import '../cart/cart_screen.dart';
+import '../cart/cubit/shop_cubit.dart';import '../cart/cubit/shop_state.dart';
+import '../saved/saved_screen.dart';
+import 'data/food.dart';
 
 class DishDetailsScreen extends StatelessWidget {
   final Food food;
@@ -97,32 +93,12 @@ class DishDetailsScreen extends StatelessWidget {
               ),
               const Divider(height: 32),
               const Text(
-                'Ingredients',
+                'Food',
                 style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-              ),
-              ...food.ingredients.map(
-                (e) => ListTile(
-                  leading: const Icon(
-                    Icons.check_circle,
-                    color: Color(0xFFB5262B),
-                  ),
-                  title: Text(e),
-                ),
-              ),
-              const Divider(height: 24),
-              const Text(
-                'Instructions',
-                style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-              ),
-              Text(food.instructions),
-              const SizedBox(height: 14),
-              Text(
-                'Nutrition • ${food.calories} kcal',
-                style: const TextStyle(fontWeight: FontWeight.w600),
               ),
               const SizedBox(height: 24),
               PrimaryButton(
-                text: 'Add Ingredients to Cart',
+                text: 'Add to Cart',
                 onPressed: () async {
                   await context.read<ShopCubit>().addToCart(food);
                   if (context.mounted) {

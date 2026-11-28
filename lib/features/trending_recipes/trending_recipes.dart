@@ -1,6 +1,8 @@
 import "package:flutter/material.dart";
+import "package:go_router/go_router.dart";
 import "../../core/models/recipe_model.dart";
 
+import "../../core/routing/app_routes.dart";
 import "../../core/theme/app_colors.dart";
 import "../../core/theme/app_text_styles.dart";
 import "../home/widgets/recipe_list_tile.dart";
@@ -24,7 +26,7 @@ class _TrendingRecipesState extends State<TrendingRecipes> {
         toolbarHeight: height*0.1,
         leading: IconButton(
           onPressed: (){
-            Navigator.pop(context);
+            context.go(AppRouter.home);
           },
           icon: Icon(Icons.arrow_back,color:Colors.white),
         ),
@@ -47,60 +49,6 @@ class _TrendingRecipesState extends State<TrendingRecipes> {
             price: widget.recipeList[i].price,
             rating: widget.recipeList[i].rating);
       }),
-        bottomNavigationBar: ClipRRect(
-            borderRadius: BorderRadius.only(topLeft:Radius.circular(50),topRight:Radius.circular(50)),
-            child: BottomNavigationBar(
-              onTap: (index){
-                setState(() {
-                  selectedIndex=index;
-                });
-              },
-                currentIndex: selectedIndex,
-                backgroundColor: Colors.white,
-                selectedItemColor: AppColors.darkRed,
-                unselectedItemColor: Colors.grey,
-                type: BottomNavigationBarType.fixed,
-                elevation: 15,
-                items:[
-                  BottomNavigationBarItem(icon:Padding(
-                    padding: const EdgeInsets.all(8.0),
-                    child: IconButton(
-                      onPressed: (){
-                        Navigator.pop(context);
-                      },
-                      icon: Icon(Icons.home,size:30),
-                    ),
-                  ),label:"Home",),
-                  BottomNavigationBarItem(icon:Padding(
-                    padding: const EdgeInsets.all(8.0),
-                    child: IconButton(
-                      onPressed: (){
-                        //Go to Saved Recipes Page
-                      },
-                      icon: Icon(Icons.favorite,size:30),
-                    ),
-                  ),label:"Saved"),
-                  BottomNavigationBarItem(icon:Padding(
-                    padding: const EdgeInsets.all(8.0),
-                    child: IconButton(
-                      onPressed: (){
-                        //Go to Cart Page
-                      },
-                      icon: Icon(Icons.shopping_cart,size:30),
-                    ),
-                  ),label:"Cart"),
-                  BottomNavigationBarItem(icon:Padding(
-                    padding: const EdgeInsets.all(8.0),
-                    child: IconButton(
-                      onPressed: (){
-                        Navigator.pushReplacementNamed(context,  "/profile");
-                      },
-                      icon: Icon(Icons.person,size:30),
-                    ),
-                  ),label:"Profile")
-                ]
-            )),
-        extendBody: true
 
     );
   }

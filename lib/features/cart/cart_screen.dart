@@ -1,14 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:tripora/core/widgets/primary_button.dart';
 
-import '../../checkout/presentation/checkout_screen.dart';
-import '../logic/shop_cubit.dart';
-import '../logic/shop_state.dart';
+import '../../core/routing/app_routes.dart';
+import '../../core/theme/app_colors.dart';
+import '../checkout/checkout_screen.dart';
+import 'cubit/shop_cubit.dart';
+import 'cubit/shop_state.dart';
 
-class CartScreen extends StatelessWidget {
+class CartScreen extends StatefulWidget {
   const CartScreen({super.key});
 
+  @override
+  State<CartScreen> createState() => _CartScreenState();
+}
+
+class _CartScreenState extends State<CartScreen> {
+  int selectedIndex=2;
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.sizeOf(context);
@@ -18,8 +27,9 @@ class CartScreen extends StatelessWidget {
       appBar: AppBar(title: const Text('My Cart')),
       body: BlocBuilder<ShopCubit, ShopState>(
         builder: (context, state) {
-          if (state.cartItems.isEmpty)
+          if (state.cartItems.isEmpty) {
             return const Center(child: Text('Your cart is empty'));
+          }
           return Center(
             child: ConstrainedBox(
               constraints: BoxConstraints(
@@ -139,6 +149,55 @@ class CartScreen extends StatelessWidget {
           );
         },
       ),
+        bottomNavigationBar: ClipRRect(
+            borderRadius: BorderRadius.only(topLeft:Radius.circular(50),topRight:Radius.circular(50)),
+            child: BottomNavigationBar(
+                backgroundColor: Colors.white,
+                onTap:(val){
+                  setState(() {
+                    selectedIndex=val;
+                  });
+                },
+                selectedItemColor: AppColors.darkRed,
+                unselectedItemColor: Colors.grey,
+                currentIndex: selectedIndex,
+                type: BottomNavigationBarType.fixed,
+                elevation: 15,
+                items:[
+                  BottomNavigationBarItem(icon:Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: Icon(Icons.home,size:30),
+                  ),label:"Home",),
+                  BottomNavigationBarItem(icon:Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: IconButton(
+                      onPressed: (){
+                        context.go(AppRouter.saved);
+                      },
+                      icon: Icon(Icons.favorite,size:30),
+                    ),
+                  ),label:"Saved"),
+                  BottomNavigationBarItem(icon:Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: IconButton(
+                      onPressed: (){
+                        context.go(AppRouter.cart);
+                      },
+                      icon: Icon(Icons.shopping_cart,size:30),
+                    ),
+                  ),label:"Cart"),
+                  BottomNavigationBarItem(icon:Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: IconButton(
+                      onPressed: (){
+                        context.go(AppRouter.profile);
+                      },
+                      icon: Icon(Icons.person,size:30),
+                    ),
+                  ),label:"Profile")
+                ]
+            )),
+        extendBody: true
     );
   }
 

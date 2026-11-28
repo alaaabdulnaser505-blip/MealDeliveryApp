@@ -40,7 +40,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
         curve: Curves.easeInOut,
       );
     } else {
-      context.go('/login');
+      context.go('/signup');
     }
   }
 

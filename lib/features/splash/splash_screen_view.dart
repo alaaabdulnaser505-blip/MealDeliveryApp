@@ -14,8 +14,6 @@ class _SplashScreenViewState extends State<SplashScreenView> {
 
   @override
   void initState() {
-
-
   Future.delayed(const Duration(microseconds: 1500), () {
    if (!mounted) return;
 

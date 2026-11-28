@@ -178,13 +178,11 @@ Widget _buildSignUpSection(BuildContext context) {
                       email.text.trim(),
                       password.text,
                     );
+                context.go(AppRouter.home);
               }
             },
     );
   }
-
-
-
   void _handleSignInState(BuildContext context, SignInState state) {
     if (state is SignInSuccess) {
       ScaffoldMessenger.of(context).showSnackBar(
